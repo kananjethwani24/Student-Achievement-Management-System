@@ -16,7 +16,9 @@
          $fname = $row[0]["firstname"];
          $lname = $row[0]["lastname"];
          $userid = $row[0]["id"];
-         $_SESSION["user"] = ["mail" => $mail, "fname" => $fname, "userid" => $userid, "lname" => $fname];
+         $role = $row[0]["role"];
+         $avatar = $row[0]["avatar"];
+         $_SESSION["user"] = ["mail" => $mail, "fname" => $fname, "userid" => $userid, "lname" => $fname, "role" => $role, "avatar" => $avatar];
          header("Location: main.php", true, 303);
       } else {
          $msg = "Pass or mail is false";

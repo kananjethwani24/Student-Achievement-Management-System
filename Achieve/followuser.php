@@ -1,21 +1,23 @@
 <?php
-    include  "function.php";
+    include "function.php";
+    session_start();
+    if (!isset($_SESSION["user"])) {
+        die("Unauthorized");
+    }
 
     $action = "";
     getParams();
 
+    $currentUser = $_SESSION["user"]["userid"];
+    $targetUser = (int)$followingid;
 
-
-    if($action ==  "follow"){
-        $sql = "INSERT INTO `following`(`userid`, `followingid`) VALUES ('".$userid."', '".$followingid."')";
-    }elseif($action ==  "unfollow"){
-        $sql = "DELETE FROM `following` WHERE `userid` = '".$userid. "' AND `followingid` = '" . $followingid . "'";
+    if($action == "follow"){
+        $stmt = $conn->prepare("INSERT INTO `following`(`userid`, `followingid`) VALUES (?, ?)");
+        $stmt->execute([$currentUser, $targetUser]);
+    }elseif($action == "unfollow"){
+        $stmt = $conn->prepare("DELETE FROM `following` WHERE `userid` = ? AND `followingid` = ?");
+        $stmt->execute([$currentUser, $targetUser]);
     }
 
-    try {
-        $conn->exec($sql);
-        echo "successfully completed"; 
-    } catch (PDOException $e) {
-        echo $sql . "<br>" . $e->getMessage();
-    }
+    echo "successfully completed";
 ?>

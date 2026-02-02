@@ -6,12 +6,14 @@
         header("Location: signin.php", true, 303);
     } else {
         try {
-            $userid =  $_GET["userid"];
-            $stmt = $conn->prepare("SELECT * FROM user WHERE id = $userid ");
-            $stmt->execute();
-            $user = $stmt->fetchAll()[0];
-        } catch (PDOException $e) {
-            header("Location: signin.php", true, 303);
+            $userid = (int)$_GET["userid"];
+            $stmt = $conn->prepare("SELECT * FROM user WHERE id = ?");
+            $stmt->execute([$userid]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$user) throw new Exception("User not found");
+        } catch (Exception $e) {
+            header("Location: main.php", true, 303);
+            exit();
         } ?>
 
         <!DOCTYPE html>
@@ -22,91 +24,91 @@
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
             <link rel="stylesheet" type="text/css" href="user.css" />
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-            <style>
-                img {
-                    max-width: 50%;
-                    max-height: 50%;
-                }
-            </style>
         </head>
 
         <body>
-            <div class="d-flex w-100 h-100">
-                <div id="div1" class="d-flex w-25 flex-column text-center">
-                    <p id="userid" style="display: none;"><?php echo $_SESSION["user"]["userid"] ?></p>
-                    <p id="followingid" style="display: none;"><?php echo $userid ?></p>
-                    <img src="img/logo.jpg" class="rounded-circle mx-auto mt-5" />
-                    <h5 class="my-2"><?php echo $user['firstname'] . "  " . $user['lastname']; ?></h5>
-                    <div class="d-flex justify-content-around px-5 mt-1 text-center">
-                        <?php
-                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `post` WHERE userid = " . $userid);
-                        $stmt->execute();
-                        $postcount = $stmt->fetchAll()[0];
-                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `following` WHERE userid =  " . $userid);
-                        $stmt->execute();
-                        $followingcount = $stmt->fetchAll()[0];
-                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `following` WHERE followingid =  " . $userid);
-                        $stmt->execute();
-                        $followercount = $stmt->fetchAll()[0];
+            <div class="profile-container">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <p id="userid" style="display: none;"><?php echo (int)$_SESSION["user"]["userid"] ?></p>
+                    <p id="followingid" style="display: none;"><?php echo (int)$userid ?></p>
+                    
+                    <div class="profile-header">
+                        <img src="img/logo.jpg" onerror="this.src='https://www.w3schools.com/howto/img_avatar.png'" class="profile-avatar" />
+                        <h2 class="profile-name"><?php echo htmlspecialchars($user['firstname'] . " " . $user['lastname']); ?></h2>
+                        <p class="profile-title">Full Stack Dev</p>
+                    </div>
 
+                    <div class="profile-stats">
+                        <?php
+                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `post` WHERE userid = ?");
+                        $stmt->execute([$userid]);
+                        $postcount = $stmt->fetch();
+                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `following` WHERE userid = ?");
+                        $stmt->execute([$userid]);
+                        $followingcount = $stmt->fetch();
+                        $stmt = $conn->prepare("SELECT COUNT(*) FROM `following` WHERE followingid = ?");
+                        $stmt->execute([$userid]);
+                        $followercount = $stmt->fetch();
                         ?>
-                        <div class="d-flex flex-column">
-                            <p class="mb-0"><?php echo $postcount[0] ?></p>
-                            <p>Posts</p>
+                        <div class="stat-item">
+                            <div class="stat-value"><?php echo $postcount[0] ?></div>
+                            <div class="stat-label">Posts</div>
                         </div>
-                        <div class="d-flex flex-column">
-                            <p class="mb-0"><?php echo $followercount[0] ?></p>
-                            <p>Followers</p>
+                        <div class="stat-item">
+                            <div class="stat-value"><?php echo $followercount[0] ?></div>
+                            <div class="stat-label">Followers</div>
                         </div>
-                        <div class="d-flex flex-column">
-                            <p class="mb-0"><?php echo $followingcount[0] ?></p>
-                            <p>Following</p>
+                        <div class="stat-item">
+                            <div class="stat-value"><?php echo $followingcount[0] ?></div>
+                            <div class="stat-label">Following</div>
                         </div>
                     </div>
-                    <?php if ($_SESSION["user"]["userid"] != $user["id"]) {
-                        try {
-                            $stmt = $conn->prepare("SELECT * FROM `following` WHERE `userid` = '" . $_SESSION["user"]["userid"] . "' AND `followingid` = '" . $userid . "'");
-                            $stmt->execute();
-                            if ($stmt->rowCount() >  0) {
-                                echo '<button id="followbutton" class="w-50 mx-auto border-0" onclick="follow()">Follow</button><br>';
-                            } else {
-                                echo '<button id="followbutton" class="w-50 mx-auto border-0" onclick="follow()">Following</button><br>';
+
+                    <div class="profile-actions">
+                        <?php if ($_SESSION["user"]["userid"] != $user["id"]) {
+                            try {
+                                $stmt = $conn->prepare("SELECT * FROM `following` WHERE `userid` = ? AND `followingid` = ?");
+                                $stmt->execute([$_SESSION["user"]["userid"], $userid]);
+                                if ($stmt->rowCount() == 0) {
+                                    echo '<button id="followbutton" class="btn-follow" onclick="follow()">Follow</button>';
+                                } else {
+                                    echo '<button id="followbutton" class="btn-following" onclick="follow()">Following</button>';
+                                }
+                            } catch (PDOException $e) {
+                                // echo $e->getMessage();
                             }
-                        } catch (PDOException $e) {
-                            // echo $sql . "<br>" . $e->getMessage();
-                        }
-                    } ?>
-                    <a class="mt-4" style="font-size: 20px;" href="main.php">Return</a>
+                        } ?>
+                        <a class="btn-return" href="main.php">← Return to Feed</a>
+                    </div>
                 </div>
 
-                <div class="mx-3 w-100" style="border-radius: 0.8rem; overflow: scroll; max-height:100%;  overflow-x: hidden;">
+                <!-- Posts Feed -->
+                <div class="posts-feed">
+                    <h3 class="feed-title">Posts</h3>
                     <?php
-                    $sql =  "SELECT * FROM `post` WHERE `userid` =" . $userid;
-
-                    $stmt = $conn->prepare($sql);
-                    $stmt->execute();
+                    $stmt = $conn->prepare("SELECT * FROM `post` WHERE `userid` = ? ORDER BY id DESC");
+                    $stmt->execute([$userid]);
 
                     foreach ($stmt->fetchAll() as $k => $v) {
-                        $stmt2 = $conn->prepare("SELECT * FROM `user` WHERE `id` = " . $v["userid"]);
-                        $stmt2->execute();
-                        foreach ($stmt2->fetchAll() as $k2 => $v2) {
-                            $postfname = $v2["firstname"];
-                            $postlname = $v2["lastname"];
-                        }
+                        $stmt2 = $conn->prepare("SELECT * FROM `user` WHERE `id` = ?");
+                        $stmt2->execute([$v["userid"]]);
+                        $v2 = $stmt2->fetch();
+                        $postfname = $v2 ? $v2["firstname"] : "Unknown";
+                        $postlname = $v2 ? $v2["lastname"] : "";
 
-                        echo '<div class="bgwhite mt-5" style="width: 540px; border-radius: 0.8rem; background-color: #f3f2ef;" >
-                                  <div class="mt-3 d-flex">
-                                      <img src="img/logo.jpg" class="rounded-circle m-3" style="width: 45px; height:45px;" />
-                                      <div class="d-flex mt-3 m-0 flex-column">
-                                          <h6 class="m-0">' . $postfname . ' ' . $postlname . '</h6>
-                                          <span style="font-size: 12px;">Full Stack Dev</span>
+                        echo '<div class="post-card">
+                                  <div class="post-header">
+                                      <img src="img/logo.jpg" onerror="this.src=\'https://www.w3schools.com/howto/img_avatar.png\'" class="post-avatar" />
+                                      <div class="post-author">
+                                          <h6>' . htmlspecialchars($postfname) . ' ' . htmlspecialchars($postlname) . '</h6>
+                                          <span>Member</span>
                                       </div>
                                   </div>
-                                  <div id="post"  class="px-3 pb-3" style="text-align: justify; overflow:auto;">' . $v["content"] . '</div>
+                                  <div class="post-content">' . $v["content"] . '</div>
                               </div>';
                     } ?>
                 </div>
-
             </div>
 
         </body>

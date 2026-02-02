@@ -10,60 +10,56 @@ function getParams()
 
 function signup($mail, $fname, $lname, $age, $gender, $pass, $country, $city)
 {
-    echo   $city;
     global $conn;
-    $countryid = "null";
-    $cityid = "null";
+    $countryid = null;
+    $cityid = null;
 
-    if ($mail != "" && $pass != "" && $age != "" && $fname != "" && $lname != "" && $gender != "") {
+    if ($mail != "" && $pass != "" && $fname != "" && $lname != "" && $gender != "") {
         if ($country != "") {
-            $statement = "SELECT * FROM `countries` WHERE `name` ='" . $country . "'";
-            $stmt = $conn->prepare($statement);
-            $stmt->execute();
-            $number_of_rows = $stmt->rowCount(); 
-
-            if ($number_of_rows > 0) {
-                foreach ($stmt->fetchAll() as $k => $v) {  
-                    $countryid = "'".$v["id"]."'";  
-                }
+            $stmt = $conn->prepare("SELECT id FROM `countries` WHERE `name` = ?");
+            $stmt->execute([$country]);
+            $row = $stmt->fetch();
+            if ($row) {
+                $countryid = $row["id"];
             }
         }
 
         if ($city != "") {
-            $statement = "SELECT * FROM `city` WHERE `name` ='" . $city . "'";
-            $stmt = $conn->prepare($statement);
-            $stmt->execute();
-            $number_of_rows = $stmt->rowCount();
-
-            if ($number_of_rows > 0) {
-                foreach ($stmt->fetchAll() as $k => $v) {
-                    $cityid = "'".$v['id']."'";
-                }
+            $stmt = $conn->prepare("SELECT id FROM `city` WHERE `name` = ?");
+            $stmt->execute([$city]);
+            $row = $stmt->fetch();
+            if ($row) {
+                $cityid = $row['id'];
             }
         }
 
-        echo "country: $countryid city: $cityid";
         try {
-            $sql = "INSERT INTO `user`(`firstname`, `lastname`, `mail`, `gender`, `password`, `countryid`, `cityid`) VALUES ('" . $fname . "','" . $lname . "','" . $mail . "','" . $gender . "','" . $pass . "',
-            $countryid,$cityid);";  
-            $conn->query($sql);
+            $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);
+            $sql = "INSERT INTO `user`(`firstname`, `lastname`, `mail`, `gender`, `password`, `countryid`, `cityid`, `role`) VALUES (?, ?, ?, ?, ?, ?, ?, 'student')";  
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([$fname, $lname, $mail, $gender, $hashed_pass, $countryid, $cityid]);
             return true;
         } catch (PDOException $e) {
-            echo "Connection failed: " . $e->getMessage();
+            error_log("Signup failed: " . $e->getMessage());
             return false;
         }
     } 
+    return false;
 }
 
 function signin($mail, $pass)
 {
     global $conn;
     try {
-        $sql = "SELECT * FROM `user` WHERE BINARY `mail`=  BINARY '" . $mail . "' AND BINARY `password`= BINARY '" . $pass . "';"; 
-        $res = $conn->query($sql); 
+        $stmt = $conn->prepare("SELECT * FROM `user` WHERE `mail` = ?");
+        $stmt->execute([$mail]);
+        $user = $stmt->fetch();
         
+        if ($user && password_verify($pass, $user['password'])) {
+            return $user;
+        }
     } catch (PDOException $e) {
-        echo "Connection failed: " . $e->getMessage(); 
+        error_log("Signin failed: " . $e->getMessage());
     }
-    return $res;
+    return false;
 }

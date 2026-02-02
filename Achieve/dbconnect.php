@@ -1,8 +1,8 @@
 <?php
-$dbhost = "localhost";
+$dbhost = "127.0.0.1";
 $dbuser = "root";
 $dbpass = "";
-$dbname = "achievement";
+$dbname = "sams_db";
 $port = '3307';
 
 try {

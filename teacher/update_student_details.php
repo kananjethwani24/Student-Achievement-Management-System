@@ -2,21 +2,21 @@
 include 'db.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $studentId = $_POST['studentId'];
+    $studentId = (int)$_POST['studentId'];
     $firstName = $_POST['firstName'];
     $lastName = $_POST['lastName'];
-    // Add more fields as needed
 
-    $sql = "UPDATE student SET first_name='$firstName', last_name='$lastName' WHERE student_id=$studentId";
+    $stmt = $conn->prepare("UPDATE student SET first_name = ?, last_name = ? WHERE student_id = ?");
+    $stmt->bind_param("ssi", $firstName, $lastName, $studentId);
 
-    if ($conn->query($sql) === TRUE) {
+    if ($stmt->execute()) {
         echo "success";
     } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
+        echo "Error: " . $stmt->error;
     }
-
-    $conn->close();
-} else {
+    $stmt->close();
+}
+ else {
     echo "Invalid request";
 }
 ?>

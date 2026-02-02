@@ -65,21 +65,22 @@
                                     <tbody>
                                         <?php
                                             include 'db.php';
-                                            $sql = "SELECT * FROM student";
-                                            $result = $conn->query($sql);
+                                            $stmt = $conn->prepare("SELECT * FROM student");
+                                            $stmt->execute();
+                                            $result = $stmt->get_result();
                                 
                                             if ($result->num_rows > 0) {
                                                 $count = 1;
                                                 while($row = $result->fetch_assoc()) {
                                                     echo "<tr>";
-                                                    echo "<td>".$count."</td>";
-                                                    echo "<td>".$row['first_name']." ".$row['last_name']."</td>";
-                                                    echo "<td>".$row['register_no']."</td>";
-                                                    echo "<td>".$row['roll_no']."</td>";
-                                                    echo "<td>".$row['email']."</td>";
-                                                    echo "<td>".$row['year']."</td>";
-                                                    echo "<td><button class='view-button' onclick='viewDetails(".$row['student_id'].")'><i class='fas fa-eye'></i></button></td>";
-                                                    echo "<td><button class='delete-button' onclick='deleteStudent(".$row['student_id'].")'><i class='fas fa-trash'></i></button></td>";
+                                                    echo "<td>".htmlspecialchars($count)."</td>";
+                                                    echo "<td>".htmlspecialchars($row['first_name'])." ".htmlspecialchars($row['last_name'])."</td>";
+                                                    echo "<td>".htmlspecialchars($row['register_no'])."</td>";
+                                                    echo "<td>".htmlspecialchars($row['roll_no'])."</td>";
+                                                    echo "<td>".htmlspecialchars($row['email'])."</td>";
+                                                    echo "<td>".htmlspecialchars($row['year'])."</td>";
+                                                    echo "<td><button class='view-button' onclick='viewDetails(".(int)$row['student_id'].")'><i class='fas fa-eye'></i></button></td>";
+                                                    echo "<td><button class='delete-button' onclick='deleteStudent(".(int)$row['student_id'].")'><i class='fas fa-trash'></i></button></td>";
                                                     echo "</tr>";
                                                     $count++;
                                                 }
@@ -98,54 +99,15 @@
                     </div>
           </div>
 
-    <div class="footer" style="background-color: #333;">
-        <div>
-            <div class="circle" style="background-color: #7e7e7b;">
-                <a href="https://www.tce.edu/">
-                    <i class="fa fa-globe"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #3b5998;">
-                <a href="https://www.facebook.com/TheOfficialTCEPage">
-                    <i class="fa fa-facebook"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #1da1f2;">
-                <a href="https://twitter.com/tceofficialpage">
-                    <i class="fa fa-twitter"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #0e76a8;">
-                <a href="https://www.linkedin.com/in/tcemadurai">
-                    <i class="fa fa-linkedin"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #fa099d;">
-                <a href="https://www.instagram.com/tcemadurai/">
-                    <i class="fa fa-instagram"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #ff0000;">
-                <a href="https://www.youtube.com/ThiagarajarCollegeofEngineeringTCE">
-                    <i class="fa fa-youtube"></i>
-                </a>
-            </div>
+    
+            
+            
+            
+            
+            
         </div>
-        <div align="center">
-            Made in India <br> Copyright &copy; 2023 TCE
-        </div>
-    </div>
 
     <script>
-      function getStudentDetails($student_id) {
-            $query = "SELECT * FROM student WHERE student_id = $student_id";
-            $result = mysqli_query($conn, $query);
-            if ($result && mysqli_num_rows($result) > 0) {
-                return mysqli_fetch_assoc($result);
-            } else {
-                return false;
-            }
-        }
 
         function viewDetails(student_id) {
             var xhttp = new XMLHttpRequest();

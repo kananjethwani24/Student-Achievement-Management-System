@@ -30,15 +30,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $uploaded = date('Y-m-d H:i:s');
 
-    $sql = "INSERT INTO student (first_name, last_name, register_no, roll_no, year, email, phone, address, father, mother, aadhar, dob, gender, dist, pincode, file, image, uploaded) 
-            VALUES ('$first_name', '$last_name', '$register_no', '$roll_no', '$year', '$email', '$phone', '$address', '$father', '$mother', '$aadhar', '$dob', '$gender', '$dist', '$pincode', '$file', '$image', '$uploaded')";
+    $stmt = $conn->prepare("INSERT INTO student (first_name, last_name, register_no, roll_no, year, email, phone, address, father, mother, aadhar, dob, gender, dist, pincode, file, image, uploaded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssssssssssssssss", $first_name, $last_name, $register_no, $roll_no, $year, $email, $phone, $address, $father, $mother, $aadhar, $dob, $gender, $dist, $pincode, $file, $image, $uploaded);
 
-    if ($conn->query($sql) === TRUE) {
+    if ($stmt->execute()) {
         echo '<script>alert("New student record created successfully");</script>';
         echo '<script>window.location.href = "view_students.php";</script>';
     } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
+        echo "Error: " . $stmt->error;
     }
+    $stmt->close();
 
     $conn->close();
 }

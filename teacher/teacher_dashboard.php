@@ -1,5 +1,10 @@
 <?php
-include 'db.php';
+session_start();
+if (!isset($_SESSION['user_id']) || strtolower($_SESSION['role']) !== 'teacher') {
+    header("Location: ../login.html");
+    exit();
+}
+include '../db.php';
 
 $sql_students = "SELECT COUNT(student_id) as total_students FROM student";
 $result_students = $conn->query($sql_students);
@@ -39,10 +44,10 @@ $conn->close();
     <div class="header">
         <div class="header-title"><b>Dashboard</b></div>
         <div class="logout">
-            <a href="../login.html" class="button">Logout</a>
+            <a href="../logout.php" class="button">Logout</a>
         </div>
     </div>
-    <div class="container">
+    <div class="container dashboard-layout">
         <div class="sidebar-toggle">
             <i class="fa fa-bars"></i>
         </div>
@@ -85,46 +90,81 @@ $conn->close();
             </div> 
 
         </div>
-    </div>
 
-    <div class="footer" style="background-color: #333;">
-        <div>
-            <div class="circle" style="background-color: #7e7e7b;">
-                <a href="https://www.tce.edu/">
-                    <i class="fa fa-globe"></i>
-                </a>
+        <div class="right-sidebar">
+            <div class="calendar-box">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prevMonth">&lt;</button>
+                    <div class="calendar-month" id="monthYear"></div>
+                    <button class="calendar-nav" id="nextMonth">&gt;</button>
+                </div>
+                <div class="calendar-days">
+                    <div class="calendar-day-name">Sun</div>
+                    <div class="calendar-day-name">Mon</div>
+                    <div class="calendar-day-name">Tue</div>
+                    <div class="calendar-day-name">Wed</div>
+                    <div class="calendar-day-name">Thu</div>
+                    <div class="calendar-day-name">Fri</div>
+                    <div class="calendar-day-name">Sat</div>
+                </div>
+                <div class="calendar-dates" id="calendarDates"></div>
             </div>
-            <div class="circle" style="background-color: #3b5998;">
-                <a href="https://www.facebook.com/TheOfficialTCEPage">
-                    <i class="fa fa-facebook"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #1da1f2;">
-                <a href="https://twitter.com/tceofficialpage">
-                    <i class="fa fa-twitter"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #0e76a8;">
-                <a href="https://www.linkedin.com/in/tcemadurai">
-                    <i class="fa fa-linkedin"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #fa099d;">
-                <a href="https://www.instagram.com/tcemadurai/">
-                    <i class="fa fa-instagram"></i>
-                </a>
-            </div>
-            <div class="circle" style="background-color: #ff0000;">
-                <a href="https://www.youtube.com/ThiagarajarCollegeofEngineeringTCE">
-                    <i class="fa fa-youtube"></i>
-                </a>
-            </div>
-        </div>
-        <div align="center">
-            Made in India <br> Copyright &copy; 2023 TCE
         </div>
     </div>
 
+    <script>
+        const monthYearElement = document.getElementById('monthYear');
+        const calendarDatesElement = document.getElementById('calendarDates');
+        const prevMonthButton = document.getElementById('prevMonth');
+        const nextMonthButton = document.getElementById('nextMonth');
 
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            monthYearElement.textContent = `${monthNames[month]} ${year}`;
+
+            calendarDatesElement.innerHTML = '';
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const today = new Date();
+            const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDate = document.createElement('div');
+                emptyDate.classList.add('calendar-date', 'empty');
+                calendarDatesElement.appendChild(emptyDate);
+            }
+
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.classList.add('calendar-date');
+                dateElement.textContent = i;
+
+                if (isCurrentMonth && i === today.getDate()) {
+                    dateElement.classList.add('today');
+                }
+
+                calendarDatesElement.appendChild(dateElement);
+            }
+        }
+
+        prevMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        renderCalendar();
+    </script>
 </body>
 </html>

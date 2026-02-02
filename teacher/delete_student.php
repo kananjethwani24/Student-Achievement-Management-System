@@ -2,16 +2,15 @@
 include 'db.php'; // Make sure to include your database connection
 
 if(isset($_GET['student_id'])) {
-    $student_id = $_GET['student_id'];
-    $query = "DELETE FROM student WHERE student_id = $student_id";
-    $result = $conn->query($query);
+    $student_id = (int)$_GET['student_id'];
+    $stmt = $conn->prepare("DELETE FROM student WHERE student_id = ?");
+    $stmt->bind_param("i", $student_id);
 
-    if ($result === TRUE) {
+    if ($stmt->execute()) {
         echo "success";
     } else {
         echo "error";
     }
-
-    $conn->close();
+    $stmt->close();
 }
 ?>
