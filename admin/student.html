@@ -1,68 +1,159 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Class</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="student_style.css">
-    <script src="admin_script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registry | SAMS Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 
 <body>
-    <div class="header">
-        <div class="header-title">Dashboard</div>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <header class="header">
+        <div class="header-title">ADMIN CONTROL CENTER</div>
         <div class="logout">
             <a href="login.html" class="button">Logout</a>
         </div>
-    </div>
-    <div class="container">
-        <div class="sidebar-toggle">
-            <i class="fa fa-bars"></i>
-        </div>
+    </header>
+
+    <div class="main-wrapper">
         <div class="sidebar">
-            <div class="sidebar-header">
-                <img src="avatar.png" alt="Avatar" class="sidebar-avatar">
-                <h3 class="sidebar-username">Admin</h3>
+            <div class="welcome-box">
+                <img src="avatar.png" alt="Avatar" class="welcome-avatar">
+                <h3 style="margin:0; font-weight:800; color: #fff;">Admin</h3>
+                <span
+                    style="color:var(--accent-blue); font-size: 0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; display:block; margin-top:5px;">System
+                    Controller</span>
             </div>
-            <div class="sidebar-item">
-                <i class="fas fa-users count-icon"></i><a href="class.php">Class</a>
-            </div>
-            <div class="sidebar-item">
-                <i class="fas fa-user-graduate count-icon"></i><a href="student.html">Student</a>
-            </div>
-            <div class="sidebar-item">
-                <i class="fas fa-chalkboard-teacher count-icon"></i><a href="teacher.html">Teacher</a>
-            </div>
-            <div class="sidebar-item">
-                <i class="far fa-calendar-alt count-icon"></i><a href="../Achieve/main.php">Achievement</a>
-            </div>
+            <nav class="sidebar-nav">
+                <a href="admin_dashboard.php" class="sidebar-item">
+                    <i class="fas fa-gauge"></i><span>Dashboard</span>
+                </a>
+                <a href="class.php" class="sidebar-item">
+                    <i class="fas fa-school"></i><span>Class</span>
+                </a>
+                <a href="student.html" class="sidebar-item active">
+                    <i class="fas fa-users-viewfinder"></i><span>Student</span>
+                </a>
+                <a href="teacher.html" class="sidebar-item">
+                    <i class="fas fa-user-tie"></i><span>Teacher</span>
+                </a>
+                <a href="enrollment.php" class="sidebar-item">
+                    <i class="fas fa-chart-column"></i><span>Enrollment</span>
+                </a>
+                <a href="../Achieve/main.php" class="sidebar-item">
+                    <i class="fas fa-trophy"></i><span>Achievement</span>
+                </a>
+            </nav>
         </div>
 
-        <div class="content">
-            <h2>Student</h2>
-            <div class="class-row">
-                <div class="class-block" style="background: linear-gradient(to right, #f306df, #f17ee8);">
-                    <a href="view_students.php">
-                        <i class="fas fa-eye"></i>
-                        <div class="class-info">
-                            <h3>View Students</h3>
-                        </div>
-                    </a>
+        <main class="content">
+            <div style="margin-bottom: 40px;">
+                <p
+                    style="color: #647eff; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 10px;">
+                    Registry Control</p>
+                <h2 style="margin: 0; font-size: 2.5rem; font-weight:800;">Student Operations 🎓</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <a href="enrollment.php" style="text-decoration:none;">
+                    <div style="background: linear-gradient(135deg, rgba(3, 209, 245, 0.1), rgba(103, 218, 239, 0.05)); border: 1px solid rgba(3, 209, 245, 0.3); border-radius: 24px; padding: 40px; text-align:center; transition:0.3s;"
+                        onmouseover="this.style.transform='translateY(-5px)'"
+                        onmouseout="this.style.transform='translateY(0)'">
+                        <div
+                            style="width:70px; height:70px; background:rgba(3, 209, 245, 0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; color:#03d1f5; font-size:1.8rem;">
+                            <i class="fas fa-eye"></i></div>
+                        <h3 style="color:#fff; font-weight:800; font-size:1.4rem;">View Students</h3>
+                        <p style="color:#94a3b8; margin-top:10px; font-size:0.9rem;">Browse academic records.</p>
+                    </div>
+                </a>
+
+                <a href="add_student.html" style="text-decoration:none;">
+                    <div style="background: linear-gradient(135deg, rgba(3, 243, 151, 0.1), rgba(113, 255, 201, 0.05)); border: 1px solid rgba(3, 243, 151, 0.3); border-radius: 24px; padding: 40px; text-align:center; transition:0.3s;"
+                        onmouseover="this.style.transform='translateY(-5px)'"
+                        onmouseout="this.style.transform='translateY(0)'">
+                        <div
+                            style="width:70px; height:70px; background:rgba(3, 243, 151, 0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; color:#03f397; font-size:1.8rem;">
+                            <i class="fas fa-user-plus"></i></div>
+                        <h3 style="color:#fff; font-weight:800; font-size:1.4rem;">Add Student</h3>
+                        <p style="color:#94a3b8; margin-top:10px; font-size:0.9rem;">Enroll new scholar.</p>
+                    </div>
+                </a>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="calendar-box">
+                <div class="calendar-header">
+                    <h4 id="monthYear"></h4>
+                    <div style="display:flex; gap:10px;">
+                        <i class="fas fa-chevron-left" id="prevMonth" style="cursor:pointer"></i>
+                        <i class="fas fa-chevron-right" id="nextMonth" style="cursor:pointer"></i>
+                    </div>
                 </div>
-                <div class="class-block" style="background: linear-gradient(to right, #faa700, #fcd27f);">
-                    <a href="add_student.html">
-                        <i class="fas fa-cogs"></i>
-                        <div class="class-info">
-                            <h3>Add Student</h3>
+                <div class="calendar-days">
+                    <div>Su</div>
+                    <div>Mo</div>
+                    <div>Tu</div>
+                    <div>We</div>
+                    <div>Th</div>
+                    <div>Fr</div>
+                    <div>Sa</div>
+                </div>
+                <div class="calendar-dates" id="calendarDates"></div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: var(--text-primary); margin-bottom: 20px; font-weight: 700; font-size: 1.1rem;">Admin
+                    Terminal</h4>
+                <div style="display: grid; gap: 15px;">
+                    <a href="enrollment.php"
+                        style="background: rgba(100, 126, 255, 0.1); border: 1px solid rgba(100, 126, 255, 0.2); padding: 15px; border-radius: 18px; text-decoration: none; display: flex; align-items: center; gap: 15px; transition: 0.3s;"
+                        onmouseover="this.style.background='rgba(100, 126, 255, 0.2)'"
+                        onmouseout="this.style.background='rgba(100, 126, 255, 0.1)'">
+                        <div
+                            style="background: #647eff; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <p style="color: #fff; font-weight: 600; margin: 0; font-size: 0.9rem;">Enrollment Stats</p>
+                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.75rem;">View growth logs</p>
                         </div>
                     </a>
                 </div>
             </div>
-        </div>
-        
-        
+        </aside>
     </div>
 
+    <script src="script.js"></script>
+    <script>
+        const monthYear = document.getElementById('monthYear');
+        const calendarDates = document.getElementById('calendarDates');
+        let date = new Date();
+        function renderCalendar() {
+            date.setDate(1);
+            const firstDayIndex = date.getDay();
+            const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            monthYear.innerHTML = monthNames[date.getMonth()] + " " + date.getFullYear();
+            let days = "";
+            for (let x = firstDayIndex; x > 0; x--) { days += `<div class="calendar-date empty"></div>`; }
+            for (let i = 1; i <= lastDay; i++) {
+                if (i === new Date().getDate() && date.getMonth() === new Date().getMonth()) { days += `<div class="calendar-date today">${i}</div>`; }
+                else { days += `<div class="calendar-date">${i}</div>`; }
+            }
+            calendarDates.innerHTML = days;
+        }
+        document.getElementById('prevMonth').addEventListener('click', () => { date.setMonth(date.getMonth() - 1); renderCalendar(); });
+        document.getElementById('nextMonth').addEventListener('click', () => { date.setMonth(date.getMonth() + 1); renderCalendar(); });
+        renderCalendar();
+    </script>
 </body>
+
 </html>

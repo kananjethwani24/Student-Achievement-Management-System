@@ -37,6 +37,9 @@
                 <i class="fas fa-chalkboard-teacher count-icon"></i><a href="teacher.html">Teacher</a>
             </div>
             <div class="sidebar-item">
+                <i class="fas fa-user-plus count-icon"></i><a href="enrollment.php">Enrollment</a>
+            </div>
+            <div class="sidebar-item">
                 <i class="far fa-calendar-alt count-icon"></i><a href="../Achieve/main.php">Achievement</a>
             </div>
         </div>
@@ -112,8 +115,6 @@
                 if (this.readyState == 4 && this.status == 200) {
                     var modalContent = document.getElementById("studentDetailsContent");
                     modalContent.innerHTML = this.responseText;
-                    var modal = document.getElementById("detailsModal");
-                    modal.style.display = "block";
                 }
             };
             xhttp.open("GET", "get_teacher_details.php?teacher_id=" + teacher_id, true);
@@ -121,8 +122,11 @@
         }
 
         function closeDetailsModal() {
-            var modal = document.getElementById("detailsModal");
-            location.reload();
+            var overlay = document.getElementById("studentDetailsOverlay");
+            if (overlay) {
+                overlay.style.display = "none";
+                document.getElementById("studentDetailsContent").innerHTML = "";
+            }
         }
 
         function deleteTeacher(teacher_id) {

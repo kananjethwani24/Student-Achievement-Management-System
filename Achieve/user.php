@@ -14,19 +14,11 @@
         } catch (Exception $e) {
             header("Location: main.php", true, 303);
             exit();
-        } ?>
-
-        <!DOCTYPE html>
-        <html>
-
-        <head>
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-            <link rel="stylesheet" type="text/css" href="user.css" />
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-        </head>
-
-        <body>
+        }
+        include "header.php";
+        ?>
+        <a class="btn-return" href="main.php"><i class="fas fa-arrow-left"></i> Feed</a>
+        <div class="container">
             <div class="profile-container">
                 <!-- Profile Card -->
                 <div class="profile-card">
@@ -109,9 +101,9 @@
                               </div>';
                     } ?>
                 </div>
+                </div>
             </div>
-
-        </body>
+        </div>
 
         <script>
             let followbutton = document.getElementById("followbutton");
@@ -120,31 +112,21 @@
             let formdata = new FormData();
 
             function setbuttondesign() {
+                if (!followbutton) return;
                 formdata = new FormData();
                 formdata.append('userid', userid.innerHTML);
                 formdata.append('followingid', followingid.innerHTML);
                 if (followbutton.textContent == "Follow") {
-                    followbutton.textContent = "Following";
-                    followbutton.style.border = "1px solid black";
-                    followbutton.style.backgroundColor = "white";
-                    followbutton.style.color = "#0A66C2";
-                    followbutton.style.letterSpacing = "0";
-
-                    formdata.append('action', "follow");
-
+                    // Styles are handled by CSS classes now
                 } else {
-                    followbutton.textContent = "Follow";
-                    followbutton.style.border = "0";
-                    followbutton.style.backgroundColor = "#0A66C2";
-                    followbutton.style.color = "white";
-                    followbutton.style.letterSpacing = "1";
-
-                    formdata.append('action', "unfollow");
+                    // Styles are handled by CSS classes now
                 }
             }
 
             function follow() {
                 setbuttondesign();
+                let action = (followbutton.textContent == "Follow") ? "follow" : "unfollow";
+                formdata.append('action', action);
 
                 $.ajax({
                     type: "POST",
@@ -153,14 +135,13 @@
                     contentType: false,
                     processData: false,
                     dataType: 'text',
-                    success: function(data) {}
-                }).done(function() {
-                    window.location.reload();
+                    success: function(data) {
+                        window.location.reload();
+                    }
                 });
             }
-            setbuttondesign();
         </script>
-
-        </html>
-
-    <?php } ?>
+        </main>
+    </body>
+</html>
+<?php } ?>

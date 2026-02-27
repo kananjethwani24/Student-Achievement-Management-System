@@ -1,127 +1,31 @@
-/* Upload Messages */
-.upload-message {
-    padding: 0.75rem;
-    border-radius: 8px;
-    margin-top: 1rem;
-    text-align: center;
-    font-weight: 600;
-}
-
-.upload-message.success {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-}
-
-.upload-message.error {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-}
-
-/* Records Section */
-.records-box {
-    margin-top: 1rem;
-    padding: 1.5rem;
-    border-radius: 12px;
-}
-
+/* Premium Dark Theme - Records Style */
 .records-box h6 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.records-list {
-    max-height: 400px;
-    overflow-y: auto;
+    color: var(--accent-blue) !important;
 }
 
 .record-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem;
-    border-radius: 8px;
-    margin-bottom: 0.75rem;
-    background: #f9f9f9;
-    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--glass-border) !important;
 }
 
 .record-item:hover {
-    background: #f0f0f0;
-    transform: translateX(5px);
-}
-
-.record-preview {
-    width: 50px;
-    height: 50px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    overflow: hidden;
-    background: white;
-}
-
-.record-thumbnail {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.pdf-icon {
-    font-size: 2rem;
-    color: #dc3545;
-}
-
-.record-info {
-    flex: 1;
-    min-width: 0;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--accent-blue) !important;
 }
 
 .record-name {
-    font-weight: 600;
-    color: #333;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: var(--text-primary) !important;
 }
 
 .record-date {
-    font-size: 0.75rem;
-    color: #666;
-    margin-top: 0.25rem;
+    color: var(--text-secondary) !important;
 }
 
 .record-download {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #667eea;
-    color: white;
-    border-radius: 50%;
-    text-decoration: none;
-    transition: all 0.3s;
-    flex-shrink: 0;
-}
-
-.record-download:hover {
-    background: #5a67d8;
-    transform: scale(1.1);
+    background: var(--accent-blue) !important;
+    color: #fff !important;
 }
 
 .no-records {
-    text-align: center;
-    padding: 2rem;
-    color: #999;
-}
-
-.no-records p {
-    margin: 0;
-    font-style: italic;
+    color: var(--text-secondary) !important;
 }

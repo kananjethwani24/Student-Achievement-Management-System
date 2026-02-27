@@ -1,60 +1,68 @@
 /* CSS for class-row */
 .class-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  
-  /* CSS for class-block */
-  .class-block {
-    width: 15%;
-    height: 130px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    text-align: center;
-    transition: background-color 0.3s ease;
-    cursor: pointer;
-  }
-  
-  .class-block a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: inherit;
-  }
-  
-  .class-block:hover {
-    background-color: #eee;
-  }
-  
-  .class-block i {
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-  
-  .class-info {
-    margin-top: 5px;
-    text-align: center;
-  }
-  
-  .class-info h3 {
-    font-size: 18px;
-    margin: 0;
-  }
-  
-  .class-info p {
-    font-size: 14px;
-    font-weight: 700;
-    color: #eee;
-    margin: 5px 0 0;
-  }
-  
-  .class-block a:hover {
-    text-decoration: none;
-  }
-  
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* CSS for class-block */
+.class-block {
+  width: 18%;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.class-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+.class-block:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.class-block i {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.class-info {
+  margin-top: 5px;
+  text-align: center;
+}
+
+.class-info h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.class-info p {
+  font-size: 14px;
+  font-weight: 700;
+  color: #eee;
+  margin: 5px 0 0;
+}
+
+.class-block a:hover {
+  text-decoration: none;
+}
